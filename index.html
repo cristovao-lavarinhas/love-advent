@@ -206,7 +206,15 @@
   .close:focus-visible { outline: 3px solid #fff; }
 
   /* ---------- Árvore e frase escondida ---------- */
-  .tree-wrap { max-width: 560px; margin: 0 auto 18px; text-align: center; }
+  .tree-wrap { position: relative; max-width: 620px; margin: 0 auto 18px; text-align: center; }
+  .santa-wrap { position: absolute; right: 0; bottom: 46px; width: 40%; height: 62%; }
+  #santa { width: 100%; height: 100%; display: block; touch-action: none; cursor: pointer; }
+  .santa-bubble { position: absolute; bottom: 92%; right: 6%; width: max-content; max-width: min(230px, 62vw); padding: 10px 12px; border-radius: 14px 14px 4px 14px;
+                  background: #fff; color: #2a0a10; font: 600 13.5px/1.35 var(--sans); text-align: left; box-shadow: 0 8px 22px rgba(0,0,0,.4);
+                  opacity: 0; transform: translateY(8px) scale(.8); transform-origin: 90% 100%; transition: opacity .3s, transform .4s cubic-bezier(.3,1.5,.5,1); pointer-events: none; z-index: 3; }
+  .santa-bubble.show { opacity: 1; transform: none; pointer-events: auto; }
+  .sb-go { margin-left: 6px; padding: 4px 10px; min-height: 30px; border: 0; border-radius: 999px; background: #d21f2b; color: #fff; font: 700 12px var(--sans); cursor: pointer; }
+  @media (max-width: 640px) { .santa-wrap { width: 46%; height: 56%; right: -6px; } }
   #tree3d { display: block; width: 100%; height: clamp(320px, 52vh, 460px); touch-action: pan-y; cursor: grab; }
   #tree3d:active { cursor: grabbing; }
   .tree-label { margin: 4px 0 0; display: grid; gap: 2px; }
@@ -379,6 +387,7 @@
   </header>
   <section class="tree-wrap" aria-label="A tua árvore de Natal">
     <canvas id="tree3d" aria-label="Árvore de Natal 3D: arrasta para rodar"></canvas>
+    <div class="santa-wrap"><div class="santa-bubble" id="santaBubble" role="status"></div><canvas id="santa" aria-label="Pai Natal: toca para falar com ele, arrasta para o rodar"></canvas></div>
     <p class="tree-label"><span id="treeLabel"></span><span class="tree-hint">arrasta para rodar · toca numa luz acesa</span></p>
   </section>
   <section class="keep" aria-label="A frase escondida">
@@ -410,8 +419,8 @@
   const DINNER_DAY = 11;                    // dia do jantar de Natal (nota especial)
   const DOOR_HOUR_UTC = 0;                              // cada porta abre às 00h00 (dezembro em Lisboa = UTC)
   const PREVIEW_HASH = "2b0427f61def5ae3d25fa3b21387e7ed936c05d4249743054f98defe228d5c50";
-  const KEY = "4a8e2337d4b180f63f4f35e0";
-  const DATA = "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";                              // conteúdo dos 24 dias, codificado
+  const KEY = "89d4d68c02f9f06f0a946b3a";
+  const DATA = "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";                              // conteúdo dos 24 dias, codificado
   // Disposição em mosaico (como no vídeo): [dia, largura, altura, cor]
   const LAYOUT = [
     [7,1,1,"blush"], [15,1,1,"wine"], [1,2,1,"red"], [22,1,1,"cream"], [10,1,1,"red"],
@@ -546,13 +555,14 @@
   const ro = new ResizeObserver(sizeGrid); ro.observe(grid);
 
   function revealGrid() {
-    sizeGrid(); tree3d.start();
+    sizeGrid(); tree3d.start(); santa.start();
     tiles.forEach((t, i) => setTimeout(() => t.classList.add("in"), reduce ? 0 : 120 + i * 45));
   }
 
   // ---------- Árvore 3D (uma luz acesa por porta aberta) ----------
   const tree3d = (() => {
     const cv = $("tree3d"), ctx3 = cv.getContext("2d");
+    const TX = 0.4;                                     // árvore à esquerda, Pai Natal à direita
     const BULB_COLS = ["#ff5252", "#ffd54f", "#69f0ae", "#40c4ff", "#ff80ab", "#ffab40", "#b388ff", "#ffffff"];
     const TOP = 1.0, BOT = -0.85, R = 0.62;
     let rnd = 7; const rand = () => (rnd = (rnd * 16807) % 2147483647) / 2147483647;
@@ -595,7 +605,7 @@
       const rx = x * ca - z * sa, rz = x * sa + z * ca;
       const tilt = 0.18, ry = y * Math.cos(tilt) - rz * Math.sin(tilt), rz2 = y * Math.sin(tilt) + rz * Math.cos(tilt);
       const sc = Math.min(W * 0.62, H * 0.42), p = 1 / (1 + rz2 * 0.35);
-      return [W / 2 + rx * sc * p, H * 0.47 - (ry - 0.08) * sc * p, rz2, p];
+      return [W * TX + rx * sc * p, H * 0.47 - (ry - 0.08) * sc * p, rz2, p];
     };
     function frame(t) {
       const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
@@ -604,10 +614,10 @@
       ctx3.clearRect(0, 0, W, H);
       // chão de luz
       const gr = Math.min(W, H) * 0.36, gy = H * 0.9;
-      const glow = ctx3.createRadialGradient(W / 2, gy, 0, W / 2, gy, gr);
+      const glow = ctx3.createRadialGradient(W * TX, gy, 0, W * TX, gy, gr * 1.6);
       glow.addColorStop(0, "rgba(255,190,110,.18)"); glow.addColorStop(1, "rgba(255,190,110,0)");
-      ctx3.save(); ctx3.translate(W / 2, gy); ctx3.scale(1, 0.35); ctx3.translate(-W / 2, -gy);
-      ctx3.fillStyle = glow; ctx3.beginPath(); ctx3.arc(W / 2, gy, gr, 0, 6.283); ctx3.fill(); ctx3.restore();
+      ctx3.save(); ctx3.translate(W * TX, gy); ctx3.scale(1, 0.35); ctx3.translate(-W * TX, -gy);
+      ctx3.fillStyle = glow; ctx3.beginPath(); ctx3.arc(W * TX, gy, gr * 1.6, 0, 6.283); ctx3.fill(); ctx3.restore();
       const items = [];
       for (const p of pts) { const [sx, sy, z, s] = proj(p[0], p[1], p[2], ca, sa); items.push([z, 0, sx, sy, s, p]); }
       for (const b of bulbs) { const [sx, sy, z, s] = proj(b.x, b.y, b.z, ca, sa); b.sx = sx; b.sy = sy; b.vis = z; items.push([z, 1, sx, sy, s, b]); }
@@ -697,6 +707,147 @@
     $("soon").textContent = (!preview && t < first)
       ? `A primeira porta abre a 1 de dezembro (faltam ${Math.ceil((first - t) / 86400000)} dias).` : "";
   }
+
+  // ---------- Pai Natal 3D: companheiro ao pé da árvore ----------
+  const santa = (() => {
+    const cv = $("santa"), bubble = $("santaBubble");
+    let started = false, alive = true, react = null, reactT = 0, lastTap = 0, taps = 0, msgI = 0, paused = false;
+    let say = () => {};
+    const LINES = () => {
+      const seen = store.get("advento-vistos") || [], t = now(), today = todayDay();
+      const daysToXmas = Math.ceil((Date.UTC(YEAR, 11, 25) - t) / 86400000);
+      const out = [];
+      if (t < opensAt(1) && !preview) out.push({ text: "Ainda não é dezembro… estou a aquecer as mãos 🔥" });
+      else if (today && today <= 24 && !seen.includes(today) && isOpen(today)) out.push({ text: "Psst… a porta de hoje ainda está fechada 👀", go: today });
+      else if (today && today < 24) out.push({ text: "Já abriste a de hoje! Agora só amanhã… eu sei, custa 😅" });
+      if (today === DINNER_DAY) out.push({ text: "Hoje é o vosso jantar de Natal! Vai linda 💃" });
+      if (today === 24) out.push({ text: "Feliz Natal, Carolina! 🎁 Missão cumprida." });
+      out.push({ text: "Ho ho ho! 🎅 Fico aqui contigo até ao Natal." });
+      if (daysToXmas > 0 && daysToXmas < 40) out.push({ text: `Faltam ${daysToXmas} dia${daysToXmas === 1 ? "" : "s"} para o Natal 🎄` });
+      if (seen.length && seen.length < 24) out.push({ text: `Já descobriste ${seen.length} palavra${seen.length === 1 ? "" : "s"}. Eu sei a frase toda… mas não digo 🤐` });
+      out.push({ text: "Sabes quem fez este calendário? Um rapaz que gosta muito de ti 😉" });
+      out.push({ text: "A tua árvore fica mais bonita a cada dia. Tal como tu ✨" });
+      out.push({ text: "Arrasta-me para dares uma voltinha comigo 🕺" });
+      return out;
+    };
+    let bubbleT = 0;
+    const showBubble = (line) => {
+      bubble.innerHTML = line.text + (line.go ? ` <button class="sb-go">Mostrar</button>` : "");
+      bubble.classList.add("show"); clearTimeout(bubbleT);
+      bubbleT = setTimeout(() => bubble.classList.remove("show"), 4200);
+      const b = bubble.querySelector(".sb-go");
+      if (b) b.addEventListener("click", e => {
+        e.stopPropagation(); bubble.classList.remove("show");
+        const tile = grid.querySelector(`.tile[data-day="${line.go}"]`);
+        tile.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+        setTimeout(() => tile.animate([{ transform: "scale(1)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" }], { duration: 600, iterations: 2 }), 500);
+      });
+    };
+    function start() {
+      if (started) return; started = true;
+      import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js").then(THREE => {
+        let W = cv.offsetWidth, H = cv.offsetHeight;
+        const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(W, H, false);
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, W / H, .1, 50);
+        cam.position.set(0, 1.35, 7.2); cam.lookAt(0, 1.05, 0);
+        scene.add(new THREE.HemisphereLight(0xfff1e0, 0x401018, 1.3));
+        const key = new THREE.DirectionalLight(0xffe2b8, 1.7); key.position.set(-3, 4, 4); scene.add(key);
+        const warm = new THREE.PointLight(0xffb060, 1.2, 6); warm.position.set(-1.6, 1.2, 1); scene.add(warm);   // luz da árvore
+        const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .7, ...o });
+        const red = M(0xd21f2b), white = M(0xfbf8f2, { roughness: .95 }), skin = M(0xf4c7a5), black = M(0x1b1414, { roughness: .4 }), gold = M(0xe6be6a, { metalness: .6, roughness: .3 });
+        const sph = (r, m, sx = 1, sy = 1, sz = 1) => { const o = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 24), m); o.scale.set(sx, sy, sz); return o; };
+        const santaG = new THREE.Group(); scene.add(santaG);
+        const bodyG = new THREE.Group(); santaG.add(bodyG);
+        const belly = sph(.62, red, 1, 1.05, .95); belly.position.y = .95; bodyG.add(belly);
+        const trim = new THREE.Mesh(new THREE.TorusGeometry(.56, .1, 16, 40), white); trim.rotation.x = Math.PI / 2; trim.position.y = .42; bodyG.add(trim);
+        const coatLine = new THREE.Mesh(new THREE.BoxGeometry(.12, .9, .05), white); coatLine.position.set(0, 1.0, .58); bodyG.add(coatLine);
+        const belt = new THREE.Mesh(new THREE.TorusGeometry(.6, .07, 12, 40), black); belt.rotation.x = Math.PI / 2; belt.position.y = .82; bodyG.add(belt);
+        const buckle = new THREE.Mesh(new THREE.BoxGeometry(.22, .18, .05), gold); buckle.position.set(0, .82, .62); bodyG.add(buckle);
+        const bin = new THREE.Mesh(new THREE.BoxGeometry(.13, .1, .06), black); bin.position.set(0, .82, .63); bodyG.add(bin);
+        for (const x of [-.24, .24]) { const boot = sph(.18, black, 1, .7, 1.5); boot.position.set(x, .1, .1); santaG.add(boot);
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(.14, .15, .3, 16), red); leg.position.set(x, .3, 0); santaG.add(leg); }
+        const arms = [];
+        for (const s of [-1, 1]) {
+          const sh = new THREE.Group(); sh.position.set(s * .55, 1.28, 0); bodyG.add(sh);
+          const arm = new THREE.Mesh(new THREE.CylinderGeometry(.13, .15, .62, 16), red); arm.position.y = -.3; sh.add(arm);
+          const cuff = new THREE.Mesh(new THREE.TorusGeometry(.14, .05, 10, 24), white); cuff.rotation.x = Math.PI / 2; cuff.position.y = -.6; sh.add(cuff);
+          const mitt = sph(.13, black); mitt.position.y = -.72; sh.add(mitt);
+          sh.rotation.z = s * .35; arms.push(sh);
+        }
+        const headG = new THREE.Group(); headG.position.y = 1.78; bodyG.add(headG);
+        headG.add(sph(.36, skin));
+        const beard = sph(.4, white, 1, 1.05, .8); beard.position.set(0, -.2, .1); headG.add(beard);
+        for (const s of [-1, 1]) { const mo = sph(.12, white, 1.6, .7, .8); mo.position.set(s * .1, -.06, .33); mo.rotation.z = s * -.3; headG.add(mo); }
+        const nose = sph(.07, M(0xf29a8a)); nose.position.set(0, .02, .36); headG.add(nose);
+        for (const s of [-1, 1]) { const ch = sph(.07, M(0xf3a0a0)); ch.position.set(s * .2, -.02, .27); ch.scale.z = .4; headG.add(ch); }
+        const eyes = [];
+        for (const s of [-1, 1]) { const e = sph(.045, black); e.position.set(s * .12, .12, .32); headG.add(e); eyes.push(e);
+          const brow = sph(.07, white, 1.4, .45, .6); brow.position.set(s * .13, .22, .3); headG.add(brow); }
+        const hatG = new THREE.Group(); hatG.position.y = .22; headG.add(hatG);
+        const hatTrim = new THREE.Mesh(new THREE.TorusGeometry(.33, .09, 16, 36), white); hatTrim.rotation.x = Math.PI / 2; hatG.add(hatTrim);
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(.33, .75, 32), red); cone.position.y = .34; cone.rotation.z = -.35; cone.position.x = .1; hatG.add(cone);
+        const pom = sph(.11, white); pom.position.set(.36, .66, 0); hatG.add(pom);
+        // presente ao lado
+        const box = new THREE.Mesh(new THREE.BoxGeometry(.42, .36, .42), M(0x2a8a62)); box.position.set(.95, .18, .2); box.rotation.y = .4; santaG.add(box);
+        const rib1 = new THREE.Mesh(new THREE.BoxGeometry(.44, .37, .07), gold); rib1.position.copy(box.position); rib1.rotation.y = .4; santaG.add(rib1);
+        const rib2 = new THREE.Mesh(new THREE.BoxGeometry(.07, .37, .44), gold); rib2.position.copy(box.position); rib2.rotation.y = .4; santaG.add(rib2);
+        const shadow = new THREE.Mesh(new THREE.CircleGeometry(.75, 32), new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: .25 }));
+        shadow.rotation.x = -Math.PI / 2; shadow.scale.set(1.4, .8, 1); scene.add(shadow);
+
+        santaG.rotation.y = -.35;
+        let look = { x: 0, y: 0 }, turn = 0, vTurn = 0, dragging = false, downX = 0, lastX = 0, moved = false, blink = 2, idle = 8;
+        const doReact = (kind) => { react = kind; reactT = 0; };
+        say = (line) => showBubble(line);
+        const onTap = () => {
+          const t = performance.now();
+          taps = t - lastTap < 900 ? taps + 1 : 1; lastTap = t;
+          if (taps >= 4) { doReact("laugh"); showBubble({ text: "Ahah! Cuidado, faz cócegas! 🤭" }); taps = 0; return; }
+          const lines = LINES();
+          const line = msgI === 0 ? lines[0] : lines[msgI % lines.length]; msgI++;
+          doReact(["wave", "laugh", "jump"][msgI % 3]); showBubble(line);
+        };
+        cv.addEventListener("pointerdown", e => { dragging = true; moved = false; downX = lastX = e.clientX; try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
+        cv.addEventListener("pointermove", e => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; if (Math.abs(e.clientX - downX) > 6) moved = true; turn += dx * .015; vTurn = dx * .9; });
+        const up = () => { if (!dragging) return; dragging = false; if (!moved) onTap(); };
+        cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", () => { dragging = false; });
+        addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); look.x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / 300)); look.y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height * .3)) / 300)); }, { passive: true });
+        new ResizeObserver(() => { W = cv.offsetWidth; H = cv.offsetHeight; if (!W || !H) return; renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }).observe(cv);
+        let visible = true;
+        new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(cv);
+        const clock = new THREE.Clock();
+        const loop = () => {
+          requestAnimationFrame(loop);
+          const dt = Math.min(.05, clock.getDelta()), t = clock.elapsedTime;
+          if (!visible || document.hidden || modal.classList.contains("show")) return;
+          // respirar, pestanejar, pompom
+          belly.scale.set(1 + Math.sin(t * 2) * .012, 1.05 + Math.sin(t * 2) * .02, .95);
+          blink -= dt; const bl = blink < .12 ? .15 : 1; if (blink < 0) blink = 2.5 + Math.random() * 3; eyes.forEach(e => e.scale.y = bl);
+          pom.position.x = .36 + Math.sin(t * 2.4) * .03; cone.rotation.z = -.35 + Math.sin(t * 2.4) * .05;
+          headG.rotation.y += ((look.x * .5) - headG.rotation.y) * .08; headG.rotation.x += ((look.y * .25) - headG.rotation.x) * .08;
+          // rodar com o dedo + voltar devagar a olhar para a frente
+          if (!dragging) { turn += vTurn * dt * .02; vTurn *= .92; turn += (0 - turn) * dt * .8; }
+          santaG.rotation.y = -.35 + turn;
+          // reações
+          let armR = -.35, armL = .35, jumpY = 0, wob = 0;
+          idle -= dt; if (idle < 0 && !react) { doReact("wave"); idle = 10 + Math.random() * 8; }
+          if (react) {
+            reactT += dt;
+            if (react === "wave") { armR = -2.4 + Math.sin(reactT * 12) * .35; if (reactT > 1.6) react = null; }
+            if (react === "laugh") { wob = Math.sin(reactT * 28) * .05 * (1 - reactT / 1.4); armL = .7; armR = -.7; if (reactT > 1.4) react = null; }
+            if (react === "jump") { const k = Math.min(1, reactT / .9); jumpY = Math.sin(k * Math.PI) * .55; santaG.rotation.y += k * Math.PI * 2; armR = armL = 0; if (k >= 1) react = null; }
+          }
+          arms[1].rotation.z += (armR - arms[1].rotation.z) * .25; arms[0].rotation.z += (armL - arms[0].rotation.z) * .25;
+          bodyG.position.y = wob; santaG.position.y = jumpY; shadow.scale.set(1.4 - jumpY * .6, .8 - jumpY * .3, 1);
+          renderer.render(scene, cam);
+        };
+        loop();
+        setTimeout(() => showBubble({ text: "Ho ho ho! 🎅 Toca em mim!" }), 1800);
+      }).catch(() => { cv.closest(".santa-wrap").remove(); });
+    }
+    return { start };
+  })();
 
   // ---------- Avisos e janela ----------
   const toast = $("toast");
