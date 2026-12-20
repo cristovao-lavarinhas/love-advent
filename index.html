@@ -276,6 +276,80 @@
 
 
 
+  /* bolha partilhada */
+  .xbub { position: absolute; left: 50%; z-index: 8; padding: 7px 13px; border-radius: 14px; background: #fff7ea; color: #5a2a1a; font: 700 13px/1.35 var(--sans); width: max-content; max-width: 84%; text-align: center;
+          box-shadow: 0 6px 16px rgba(0,0,0,.35); transform: translateX(-50%) scale(.6); opacity: 0; transition: opacity .25s, transform .3s cubic-bezier(.3,1.6,.5,1); pointer-events: none; }
+  .xbub.show { opacity: 1; transform: translateX(-50%) scale(1); }
+  .exp .prompt.top { top: 12px; bottom: auto; }
+
+  /* dia 20: decora a bolacha */
+  .cookie-stage { background: radial-gradient(90% 80% at 50% 45%, #f3e2c7, #d9b98c) !important; }
+  .cookie-stage .tray { position: absolute; left: 50%; top: 50%; width: 270px; height: 270px; margin: -150px 0 0 -135px; border-radius: 50%; background: radial-gradient(#fff 0 60%, #e9e2d6 61% 64%, #fff 65%); box-shadow: 0 10px 24px rgba(90,50,20,.25); }
+  .cookie-stage .gb { position: absolute; left: 50%; top: 50%; width: 190px; height: 230px; margin: -134px 0 0 -95px; touch-action: none; cursor: pointer; transform-origin: 50% 90%; }
+  .cookie-stage .gb svg { width: 100%; height: 100%; overflow: visible; }
+  .cookie-stage .gb .deco { position: absolute; transform: translate(-50%, -50%) scale(0); animation: decoin .35s cubic-bezier(.3,1.8,.5,1) forwards; pointer-events: none; }
+  @keyframes decoin { to { transform: translate(-50%, -50%) scale(1); } }
+  .cookie-stage .gb .face { opacity: 0; transition: opacity .4s; }
+  .cookie-stage .gb.alive .face { opacity: 1; }
+  .cookie-stage .gb.alive .eye { animation: blink 3s infinite; transform-origin: center; transform-box: fill-box; }
+  @keyframes blink { 0%,92%,100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+  .cookie-stage .gb.dance { animation: gbdance .5s ease-in-out 4 alternate; }
+  @keyframes gbdance { from { transform: rotate(-9deg) translateY(0); } to { transform: rotate(9deg) translateY(-12px); } }
+  .cookie-stage .gb.run { transition: transform 1s cubic-bezier(.6,0,.9,.6); transform: translateX(420px) rotate(15deg); }
+  .cookie-stage .gb.back { transition: transform .9s cubic-bezier(.2,.8,.3,1.2); transform: none; }
+  .cookie-stage .pal { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 8px; z-index: 5; }
+  .cookie-stage .pal button { border: 0; border-radius: 999px; padding: 7px 10px; font: 700 12px var(--sans); white-space: nowrap; background: rgba(255,255,255,.75); color: #6b3a1f; box-shadow: 0 2px 6px rgba(90,50,20,.2); }
+  .cookie-stage .pal button.on { background: #b3261e; color: #fff; }
+  .cookie-stage .prompt { color: #6b3a1f !important; }
+
+  /* dia 21: traz o sol de volta */
+  .sun-stage { background: #070b1c !important; }
+  .sun-stage .sky { position: absolute; inset: 0; }
+  .sun-stage .sun { position: absolute; left: 50%; width: 70px; height: 70px; margin-left: -35px; border-radius: 50%; touch-action: none; cursor: grab; z-index: 3;
+                    background: radial-gradient(circle at 40% 40%, #fff6c8, #ffd04d 45%, #ff9a2e); box-shadow: 0 0 30px 12px rgba(255,190,80,.55), 0 0 90px 30px rgba(255,150,60,.25); }
+  .sun-stage .sun::after { content: ""; position: absolute; inset: -16px; border-radius: 50%; border: 2px dashed rgba(255,220,140,.6); animation: spin 12s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .sun-stage .moon { position: absolute; right: 18%; width: 46px; height: 46px; border-radius: 50%; box-shadow: inset -12px -6px 0 0 #f4f1e6; transition: opacity .3s; z-index: 1; }
+  .sun-stage .hills { position: absolute; left: -5%; right: -5%; bottom: 0; height: 110px; z-index: 4; pointer-events: none; }
+  .sun-stage .bird { position: absolute; font-size: 18px; z-index: 2; opacity: 0; pointer-events: none; }
+  .sun-stage .bird.fly { animation: birdfly 4s linear forwards; }
+  @keyframes birdfly { 0% { opacity: 0; transform: translate(0,0); } 10% { opacity: 1; } 100% { opacity: 1; transform: translate(-480px,-60px); } }
+  .sun-stage .prompt { color: #ffe2b0 !important; z-index: 6; }
+
+  /* dia 22: guerra de bolas de neve */
+  .snow-stage { background: linear-gradient(#9cc6ea, #dcecf8 70%, #f6fbff 70%) !important; cursor: crosshair; }
+  .snow-stage .pile { position: absolute; left: 50%; bottom: 10px; width: 90px; height: 40px; margin-left: -45px; z-index: 4; pointer-events: none;
+    background: radial-gradient(circle at 30% 70%, #fff 0 13px, transparent 14px), radial-gradient(circle at 70% 70%, #fff 0 13px, transparent 14px), radial-gradient(circle at 50% 30%, #fff 0 13px, transparent 14px); filter: drop-shadow(0 2px 2px rgba(60,90,120,.3)); }
+  .snow-stage .wall { position: absolute; left: 0; right: 0; top: 64%; height: 70px; z-index: 3; pointer-events: none; }
+  .snow-stage .man { position: absolute; top: 64%; width: 104px; height: 156px; margin: -124px 0 0 -52px; z-index: 2; pointer-events: none; transition: transform .2s; }
+  .snow-stage .man svg { width: 100%; height: 100%; overflow: visible; }
+  .snow-stage .man.hit { animation: manhit .4s ease; }
+  @keyframes manhit { 30% { transform: translateY(14px) rotate(-10deg); } }
+  .snow-stage .man .flag { opacity: 0; transition: opacity .3s; }
+  .snow-stage .man.surrender .flag { opacity: 1; }
+  .snow-stage .ball { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #dfe9f3); box-shadow: 0 2px 4px rgba(0,0,0,.2); z-index: 5; pointer-events: none; }
+  .snow-stage .splat { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; z-index: 4; pointer-events: none; animation: splat 1.2s ease-out forwards; }
+  @keyframes splat { 0% { transform: scale(.3); opacity: 1; } 30% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 0; } }
+  .snow-stage .face-splat { position: absolute; inset: 0; z-index: 9; pointer-events: none; opacity: 0;
+                            background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.97) 0 26%, rgba(255,255,255,.8) 34%, transparent 52%), radial-gradient(circle at 30% 34%, #fff 0 9%, transparent 10%), radial-gradient(circle at 70% 64%, #fff 0 8%, transparent 9%); }
+  .snow-stage .face-splat.go { animation: facesplat 1.8s ease forwards; }
+  @keyframes facesplat { 0% { opacity: 0; transform: scale(1.6); } 12% { opacity: 1; transform: scale(1); } 70% { opacity: 1; transform: translateY(8px); } 100% { opacity: 0; transform: translateY(40px); } }
+  .snow-stage .score { position: absolute; right: 14px; top: 12px; font: 800 13px var(--sans); color: #234a73; z-index: 6; }
+  .snow-stage .prompt { color: #234a73 !important; left: 14px; right: 90px; text-align: left; }
+
+  /* dia 23: chocolate quente */
+  .choc-stage { background: radial-gradient(90% 80% at 50% 60%, #6b3a24, #2a130b) !important; }
+  .choc-stage .shelf { position: absolute; left: 0; right: 0; top: 46px; display: flex; justify-content: center; gap: 14px; z-index: 5; }
+  .choc-stage .ing { width: 74px; padding: 8px 0 6px; border-radius: 14px; background: rgba(255,240,220,.14); text-align: center; font: 700 11px var(--sans); color: #ffe6c8; touch-action: none; cursor: grab; transition: opacity .3s, transform .3s; }
+  .choc-stage .ing b { display: block; font-size: 32px; line-height: 1.1; }
+  .choc-stage .ing.used { opacity: .25; pointer-events: none; transform: scale(.9); }
+  .choc-stage .ing.drag { position: absolute; z-index: 9; transition: none; background: rgba(255,240,220,.3); }
+  .choc-stage .mug { position: absolute; left: 50%; bottom: 34px; width: 150px; height: 140px; margin-left: -88px; z-index: 3; }
+  .choc-stage .mug svg { width: 100%; height: 100%; overflow: visible; }
+  .choc-stage .mug .liq { transition: y .7s ease, height .7s ease, fill .7s; }
+  .choc-stage .mug.glow { filter: drop-shadow(0 0 16px rgba(255,180,120,.6)); }
+  .choc-stage canvas { pointer-events: none; z-index: 6; }
+  .choc-stage .prompt { color: #ffe2b0 !important; }
   /* dia 15: máquina das pelúcias */
   .claw-stage { background: linear-gradient(#2b0f3a, #12061c) !important; }
   .claw-stage .glass { position: absolute; inset: 44px 12px 12px; border-radius: 14px; border: 3px solid #ff8fc8; box-shadow: 0 0 18px rgba(255,120,190,.45), inset 0 0 30px rgba(255,140,200,.15);
@@ -557,8 +631,8 @@
   const DINNER_DAY = 18;                    // dia do jantar de Natal (nota especial)
   const DOOR_HOUR_UTC = 0;                              // cada porta abre às 00h00 (dezembro em Lisboa = UTC)
   const PREVIEW_HASH = "2b0427f61def5ae3d25fa3b21387e7ed936c05d4249743054f98defe228d5c50";
-  const KEY = "d9f7eb5820db81f41383e732";
-  const DATA = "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";                              // conteúdo dos 24 dias, codificado
+  const KEY = "050df5cf189a7b17e91a9d6c";
+  const DATA = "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";                              // conteúdo dos 24 dias, codificado
   // Disposição em mosaico (como no vídeo): [dia, largura, altura, cor]
   const LAYOUT = [
     [7,1,1,"blush"], [15,1,1,"wine"], [1,2,1,"red"], [22,1,1,"cream"], [10,1,1,"red"],
@@ -1572,6 +1646,242 @@
 
 
 
+
+  const mkSay = (stage, top) => {
+    const b = document.createElement("div"); b.className = "xbub"; b.style.top = top + "px"; stage.appendChild(b); let t;
+    return (txt, ms = 1800, y) => { if (y != null) b.style.top = y + "px"; b.textContent = txt; b.classList.add("show"); clearTimeout(t); t = setTimeout(() => b.classList.remove("show"), ms); };
+  };
+
+  // dia 20: decora a bolacha
+  EXP.cookie = (stage, d, done) => {
+    stage.style.height = "380px"; stage.classList.add("cookie-stage");
+    stage.innerHTML = `<div class="tray"></div>
+      <div class="gb"><svg viewBox="0 0 190 230" aria-hidden="true">
+        <path class="dough" d="M95 6 C120 6 136 24 135 47 C134 62 127 72 118 78 L160 86 C178 89 180 112 162 116 L128 120 L132 150 L158 200 C166 216 146 230 133 218 L95 170 L57 218 C44 230 24 216 32 200 L58 150 L62 120 L28 116 C10 112 12 89 30 86 L72 78 C63 72 56 62 55 47 C54 24 70 6 95 6 Z"
+              fill="#c47a3a" stroke="#9f5b25" stroke-width="3" stroke-linejoin="round"/>
+        <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round">
+          <path d="M150 92 l4 6 l4 -6 l4 6"/><path d="M26 92 l4 6 l4 -6 l4 6"/><path d="M40 204 l6 5 l5 -6 l6 5"/><path d="M133 204 l6 5 l5 -6 l6 5"/></g>
+        <g class="face"><circle class="eye" cx="81" cy="42" r="5" fill="#3a1b0c"/><circle class="eye" cx="109" cy="42" r="5" fill="#3a1b0c"/>
+          <circle cx="79" cy="40" r="1.6" fill="#fff"/><circle cx="107" cy="40" r="1.6" fill="#fff"/>
+          <path d="M80 56 Q95 68 110 56" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="70" cy="54" r="5" fill="#e8706a" opacity=".6"/><circle cx="120" cy="54" r="5" fill="#e8706a" opacity=".6"/></g>
+      </svg></div>
+      <div class="pal"><button class="on" data-t="g">🤍 glacé</button><button data-t="c">🍬 rebuçados</button><button data-t="h">💗 corações</button></div>
+      <p class="prompt top">toca na bolacha para a decorar ✨</p>`;
+    const $ = q => stage.querySelector(q), gb = $(".gb"), dough = $(".dough"), say = mkSay(stage, 40);
+    let tool = "g", n = 0, alive = true, live = false; const tids = []; const later = (f, ms) => tids.push(setTimeout(() => alive && f(), ms));
+    stage.querySelectorAll(".pal button").forEach(b => b.addEventListener("click", e => {
+      e.stopPropagation(); tool = b.dataset.t; stage.querySelectorAll(".pal button").forEach(x => x.classList.toggle("on", x === b));
+    }));
+    const colors = ["#e8403a", "#3fa36a", "#ffd34d", "#4f8fe0", "#ff8fc8"];
+    gb.addEventListener("pointerdown", e => {
+      if (live) return; e.preventDefault();
+      const r = gb.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 190, y = (e.clientY - r.top) / r.height * 230;
+      let inside = true; try { inside = dough.isPointInFill(new DOMPoint(x, y)); } catch (_) {}
+      if (!inside) { say("isso é o prato 😅", 1200); return; }
+      const el = document.createElement("div"); el.className = "deco";
+      el.style.left = (x / 190 * 100) + "%"; el.style.top = (y / 230 * 100) + "%";
+      if (tool === "g") el.style.cssText += "width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25)";
+      else if (tool === "c") el.style.cssText += `width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8,transparent 40%),${colors[n % colors.length]};box-shadow:0 1px 2px rgba(0,0,0,.3)`;
+      else { el.textContent = "💗"; el.style.fontSize = "17px"; }
+      gb.appendChild(el); n++;
+      if (n === 3) say("hmm, fica-me bem 😌", 1400);
+      if (n === 6) say("mais um bocadinho…", 1400);
+      if (n >= 9) wake();
+    });
+    const wake = () => {
+      live = true; $(".prompt").classList.add("gone"); gb.classList.add("alive");
+      later(() => say("ei! fizeste-me tão bonito 😳", 1800), 300);
+      later(() => { gb.classList.add("dance"); say("sou a bolacha mais gira da fornada 😎", 2000); }, 2200);
+      later(() => { gb.classList.remove("dance"); say("apanha-me se puderes! 🏃", 1300); }, 4400);
+      later(() => gb.classList.add("run"), 5100);
+      later(() => { gb.classList.remove("run"); gb.style.transition = "none"; gb.style.transform = "translateX(-420px)"; void gb.offsetWidth; gb.style.transition = ""; gb.style.transform = ""; gb.classList.add("back"); }, 6400);
+      later(() => { say("voltei. esqueci-me de dizer que és mais doce do que eu 🍪", 2800); burst(30); }, 7400);
+      later(done, 9400);
+    };
+    return () => { alive = false; tids.forEach(clearTimeout); };
+  };
+
+  // dia 21: traz o sol de volta
+  EXP.sunrise = (stage, d, done) => {
+    stage.style.height = "380px"; stage.classList.add("sun-stage");
+    stage.innerHTML = `<div class="sky"></div><canvas></canvas><div class="moon"></div><div class="sun"></div>
+      <svg class="hills" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path class="h1" d="M0 60 C60 20 120 30 180 55 C240 80 300 20 400 45 L400 110 L0 110Z"/><path class="h2" d="M0 85 C80 55 150 70 220 88 C290 104 340 66 400 78 L400 110 L0 110Z"/></svg>
+      <div class="bird" style="right:-20px;top:120px">🕊️</div><div class="bird" style="right:-60px;top:150px">🕊️</div>
+      <p class="prompt top">puxa o sol para cima ☀️</p>`;
+    const $ = q => stage.querySelector(q), W = stage.offsetWidth, H = stage.offsetHeight, say = mkSay(stage, 48);
+    const sky = $(".sky"), sun = $(".sun"), moon = $(".moon"), h1 = $(".h1"), h2 = $(".h2"), cv = $("canvas");
+    const [c] = fitCanvas(cv);
+    for (let i = 0; i < 90; i++) { c.fillStyle = `rgba(255,255,255,${.3 + Math.random() * .7})`; const r = Math.random() * 1.4 + .3; c.beginPath(); c.arc(Math.random() * W, Math.random() * (H - 110), r, 0, 6.283); c.fill(); }
+    const lerp = (a, b, t) => a + (b - a) * t, hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+    const mix = (stops, t) => { const n = stops.length - 1, i = Math.min(n - 1, Math.floor(t * n)), k = t * n - i, A = hex(stops[i]), B = hex(stops[i + 1]); return `rgb(${A.map((v, j) => Math.round(lerp(v, B[j], k))).join(",")})`; };
+    const y0 = H - 66, y1 = H * .2; let y = y0, alive = true, dragging = false, offs = 0, won = false, nagged = false;
+    const paint = () => {
+      const t = Math.max(0, Math.min(1, (y0 - y) / (y0 - y1)));
+      sky.style.background = `linear-gradient(${mix(["#070b1c", "#2a2f6b", "#7fb8ff"], t)}, ${mix(["#1b2a4a", "#ff9e6b", "#ffe9b8"], t)})`;
+      cv.style.opacity = 1 - Math.min(1, t * 1.6);
+      moon.style.top = (40 + t * 140) + "px"; moon.style.opacity = 1 - t * 1.3;
+      h1.setAttribute("fill", mix(["#0e1630", "#3a3560", "#cfe3ef"], t)); h2.setAttribute("fill", mix(["#141d3c", "#5a4a6e", "#f4f8fb"], t));
+      sun.style.top = (y - 35) + "px";
+      return t;
+    };
+    paint();
+    const pos = e => e.clientY - stage.getBoundingClientRect().top;
+    sun.addEventListener("pointerdown", e => { if (won) return; e.preventDefault(); try { sun.setPointerCapture(e.pointerId); } catch (_) {} dragging = true; offs = pos(e) - y; $(".prompt").classList.add("gone"); sun.style.cursor = "grabbing"; });
+    sun.addEventListener("pointermove", e => {
+      if (!dragging) return; y = Math.max(y1, Math.min(y0, pos(e) - offs)); const t = paint();
+      if (t > .9) win();
+    });
+    const up = () => {
+      if (!dragging || won) return; dragging = false; sun.style.cursor = "";
+      if (!nagged) { nagged = true; say("ainda é a noite mais longa… puxa mais 😴", 2000); }
+      const sink = () => { if (!alive || dragging || won) return; y = Math.min(y0, y + 4); paint(); if (y < y0) requestAnimationFrame(sink); };
+      requestAnimationFrame(sink);
+    };
+    sun.addEventListener("pointerup", up); sun.addEventListener("pointercancel", up);
+    const win = () => {
+      if (won) return; won = true; dragging = false;
+      const go = () => { if (!alive) return; y = Math.max(y1, y - 3); paint(); if (y > y1) requestAnimationFrame(go); };
+      requestAnimationFrame(go);
+      stage.querySelectorAll(".bird").forEach((b, i) => setTimeout(() => b.classList.add("fly"), i * 500));
+      say("bom dia ☀️ a partir de hoje, os dias crescem", 3000);
+      setTimeout(() => alive && done(), 3000);
+    };
+    return () => { alive = false; };
+  };
+
+  // dia 22: guerra de bolas de neve
+  EXP.snowfight = (stage, d, done) => {
+    stage.style.height = "380px"; stage.classList.add("snow-stage");
+    stage.innerHTML = `<div class="man"><svg viewBox="0 0 80 120" aria-hidden="true">
+        <g class="flag"><line x1="66" y1="20" x2="66" y2="78" stroke="#8a5a2b" stroke-width="3"/><path d="M66 20 L94 26 L66 36Z" fill="#fff" stroke="#c8d6e4"/></g>
+        <circle cx="40" cy="92" r="28" fill="#fff" stroke="#c8d6e4" stroke-width="2"/><circle cx="40" cy="44" r="21" fill="#fff" stroke="#c8d6e4" stroke-width="2"/>
+        <rect x="22" y="58" width="36" height="9" rx="4" fill="#e8403a"/><rect x="44" y="62" width="9" height="20" rx="3" fill="#e8403a"/>
+        <rect x="24" y="16" width="32" height="6" rx="2" fill="#2b2b33"/><rect x="29" y="-2" width="22" height="20" rx="3" fill="#2b2b33"/>
+        <circle cx="33" cy="40" r="2.6" fill="#2b2b33"/><circle cx="47" cy="40" r="2.6" fill="#2b2b33"/><path d="M40 45 L54 48 L40 50Z" fill="#ff8a2a"/>
+        <path class="mouth" d="M33 52 Q40 56 47 52" fill="none" stroke="#2b2b33" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <svg class="wall" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C30 4 60 10 90 18 C120 2 160 6 190 16 C220 0 260 4 290 16 C320 2 360 6 400 18 L400 70 L0 70Z" fill="#fff" stroke="#d6e4f0" stroke-width="2"/></svg>
+      <div class="face-splat"></div><div class="pile"></div><div class="score">acertos: 0/3</div>
+      <p class="prompt top">toca para atirar ❄️</p>`;
+    const $ = q => stage.querySelector(q), W = stage.offsetWidth, H = stage.offsetHeight, say = mkSay(stage, 46);
+    const man = $(".man"), wallY = H * .64;
+    let alive = true, mx = W / 2, t0 = performance.now(), speed = 1, hits = 0, misses = 0, over = false, fl = 0;
+    const loop = t => {
+      if (!alive) return;
+      if (!over) { const k = (t - t0) / 1000 * speed; mx = W / 2 + Math.sin(k * 1.3) * (W * .32) * Math.cos(k * .37); man.style.left = mx + "px"; }
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+    const splat = (x, y) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 46 46"); s.classList.add("splat");
+      s.innerHTML = `<g fill="#fff" stroke="#d6e4f0"><circle cx="23" cy="23" r="12"/><circle cx="8" cy="18" r="5"/><circle cx="38" cy="14" r="4"/><circle cx="36" cy="36" r="5"/><circle cx="10" cy="38" r="3"/></g>`;
+      s.style.left = x + "px"; s.style.top = y + "px"; stage.appendChild(s); setTimeout(() => s.remove(), 1300); };
+    stage.addEventListener("pointerdown", e => {
+      if (over) return; e.preventDefault(); $(".prompt").classList.add("gone");
+      const r = stage.getBoundingClientRect(), tx = e.clientX - r.left, ty = e.clientY - r.top;
+      const b = document.createElement("div"); b.className = "ball"; stage.appendChild(b);
+      const sx = W / 2, sy = H + 10, t1 = performance.now(), dur = 420;
+      const fly = t => {
+        const k = Math.min(1, (t - t1) / dur), x = sx + (tx - sx) * k, y = sy + (ty - sy) * k - Math.sin(k * Math.PI) * 70;
+        b.style.left = x + "px"; b.style.top = y + "px"; b.style.transform = `scale(${1.4 - k * .7})`;
+        if (k < 1 && alive) return requestAnimationFrame(fly);
+        b.remove(); land(tx, ty);
+      };
+      requestAnimationFrame(fly);
+    });
+    const land = (x, y) => {
+      if (over) return;
+      const hx = mx, hy = wallY - 66;
+      if (Math.hypot(x - hx, y - hy) < 48 && y < wallY + 6) {
+        hits++; $(".score").textContent = `acertos: ${hits}/3`; splat(x, y);
+        man.classList.remove("hit"); void man.offsetWidth; man.classList.add("hit"); speed += .35;
+        if (hits === 1) { say("ai! 😳", 1000); setTimeout(() => { if (!alive) return; $(".face-splat").classList.add("go"); say("toma! ❄️😝", 1600); setTimeout(() => $(".face-splat").classList.remove("go"), 1900); }, 800); }
+        else if (hits === 2) say("isso foi pessoal 😤", 1600);
+        else {
+          over = true; man.classList.add("surrender"); $(".mouth").setAttribute("d", "M32 51 Q40 59 48 51");
+          say("ok ok, rendo-me 🏳️ mas só porque és tu 💙", 2600); burst(30);
+          setTimeout(() => alive && done(), 2800);
+        }
+      } else {
+        splat(x, y); misses++;
+        if (misses % 3 === 2) say(["falhaste! 😝", "nem perto 😎", "a mira está gelada? 🥶"][fl++ % 3], 1300);
+      }
+    };
+    return () => { alive = false; };
+  };
+
+  // dia 23: chocolate quente
+  EXP.cocoa = (stage, d, done) => {
+    stage.style.height = "390px"; stage.classList.add("choc-stage");
+    stage.innerHTML = `<div class="shelf"><div class="ing" data-k="milk"><b>🥛</b>leite</div><div class="ing" data-k="choc"><b>🍫</b>chocolate</div><div class="ing" data-k="mallow"><b>☁️</b>marshmallows</div></div>
+      <div class="mug"><svg viewBox="0 0 150 140" aria-hidden="true">
+        <defs><clipPath id="mugin"><rect x="14" y="14" width="102" height="114" rx="14"/></clipPath></defs>
+        <path d="M118 44 C146 44 146 96 118 96" fill="none" stroke="#e8e0d6" stroke-width="12"/>
+        <rect x="8" y="8" width="114" height="126" rx="18" fill="#f4ede4" stroke="#d8cbbb" stroke-width="3"/>
+        <rect x="14" y="14" width="102" height="114" rx="14" fill="#e6dacb"/><rect x="14" y="14" width="102" height="30" rx="14" fill="#d6c7b4" opacity=".6"/>
+        <g clip-path="url(#mugin)"><rect class="liq" x="14" y="128" width="102" height="0" fill="#f3ece2"/><g class="mallows"></g></g>
+        <path d="M30 70 h70" stroke="#e8403a" stroke-width="0" /><text x="65" y="90" text-anchor="middle" font-size="22" opacity="0" class="mheart">❤</text>
+      </svg></div><canvas></canvas>
+      <p class="prompt top" style="top:auto;bottom:6px">arrasta os ingredientes para a caneca ☕</p>`;
+    const $ = q => stage.querySelector(q), W = stage.offsetWidth, H = stage.offsetHeight, say = mkSay(stage, 140);
+    const mug = $(".mug"), liq = $(".liq"), mall = $(".mallows"); const [c] = fitCanvas($("canvas"));
+    let alive = true, got = new Set(), phase = "fill", stirA = 0, lastA = null, smoke = null;
+    const setLiq = (lvl, col) => { liq.setAttribute("y", 128 - lvl); liq.setAttribute("height", lvl); liq.setAttribute("fill", col); };
+    const colour = () => got.has("choc") ? (got.has("milk") ? "#7a4428" : "#5a2f18") : "#f3ece2";
+    const ms = [];
+    const addMallows = () => { for (let i = 0; i < 6; i++) { const r = document.createElementNS("http://www.w3.org/2000/svg", "rect"); r.setAttribute("width", 16); r.setAttribute("height", 13); r.setAttribute("rx", 4); r.setAttribute("fill", i % 2 ? "#fff" : "#ffe3ef"); r.setAttribute("stroke", "#eadfd4"); mall.appendChild(r); ms.push({ r, a: i / 6 * 6.283, d: 14 + (i % 3) * 11 }); } placeMallows(); };
+    const placeMallows = () => { const top = 128 - (+liq.getAttribute("height") || 0); ms.forEach(m => { const x = 65 + Math.cos(m.a + stirA) * m.d * 1.3, y = top - 6 + Math.sin(m.a + stirA) * 3; m.r.setAttribute("x", x - 8); m.r.setAttribute("y", y - 6); m.r.setAttribute("transform", `rotate(${(m.a + stirA) * 57 % 360} ${x} ${y})`); }); };
+    const lines = { milk: "glu glu glu 🥛", choc: "chocolate nunca é demais 🍫", mallow: "fofinhos! ☁️" };
+    const pour = k => {
+      got.add(k); stage.querySelector(`.ing[data-k="${k}"]`).classList.add("used"); say(lines[k], 1500);
+      const lvl = (got.has("milk") ? 70 : 0) + (got.has("choc") ? 25 : 0) || 0;
+      if (k !== "mallow") setLiq(Math.max(lvl, 20), colour());
+      if (k === "mallow") { if (!(+liq.getAttribute("height"))) setLiq(0, colour()); addMallows(); }
+      if (got.size === 3) setTimeout(() => { if (!alive) return; phase = "stir"; mug.classList.add("glow"); $(".prompt").textContent = "agora mexe em círculos com o dedo 🥄"; $(".prompt").classList.remove("gone"); }, 900);
+    };
+    stage.querySelectorAll(".ing").forEach(el => el.addEventListener("pointerdown", e => {
+      if (phase !== "fill" || el.classList.contains("used")) return; e.preventDefault();
+      const r = stage.getBoundingClientRect(), b = el.getBoundingClientRect(), ghost = el.cloneNode(true); ghost.classList.add("drag");
+      ghost.style.left = (b.left - r.left) + "px"; ghost.style.top = (b.top - r.top) + "px"; stage.appendChild(ghost); el.style.opacity = .3;
+      const dx = e.clientX - b.left, dy = e.clientY - b.top; $(".prompt").classList.add("gone");
+      const mv = ev => { ghost.style.left = (ev.clientX - r.left - dx) + "px"; ghost.style.top = (ev.clientY - r.top - dy) + "px"; };
+      const upf = ev => {
+        window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", upf); window.removeEventListener("pointercancel", upf);
+        const m = mug.getBoundingClientRect(); ghost.remove(); el.style.opacity = "";
+        if (ev.clientX > m.left - 10 && ev.clientX < m.right + 10 && ev.clientY > m.top - 40 && ev.clientY < m.bottom) pour(el.dataset.k);
+        else say("ups, isso era para a caneca 😅", 1400);
+      };
+      window.addEventListener("pointermove", mv); window.addEventListener("pointerup", upf); window.addEventListener("pointercancel", upf);
+    }));
+    stage.addEventListener("pointermove", e => {
+      if (phase !== "stir") return;
+      const m = mug.getBoundingClientRect(), cx = m.left + m.width * .43, cy = m.top + m.height * .5;
+      if (Math.abs(e.clientX - cx) > m.width * .9 || Math.abs(e.clientY - cy) > m.height * .9) { lastA = null; return; }
+      if (e.pointerType !== "mouse" && e.buttons === 0) return;
+      const a = Math.atan2(e.clientY - cy, e.clientX - cx);
+      if (lastA !== null) { let da = a - lastA; if (da > Math.PI) da -= 6.283; if (da < -Math.PI) da += 6.283; stirA += Math.abs(da) < 1 ? da : 0; placeMallows(); liq.setAttribute("fill", colour()); }
+      lastA = a;
+      if (Math.abs(stirA) > 6.283 * 2.2) finish();
+    });
+    stage.addEventListener("pointerup", () => { lastA = null; });
+    const finish = () => {
+      phase = "done"; $(".prompt").classList.add("gone"); say("pronto: chocolate quente para dois ☕", 2600, 40);
+      const m = mug.getBoundingClientRect(), s = stage.getBoundingClientRect(), bx = m.left - s.left + m.width * .43, by = m.top - s.top + 10;
+      const ps = []; for (let i = 0; i < 110; i++) { const t = i / 110 * 6.283, hx = 16 * Math.pow(Math.sin(t), 3), hh = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+        ps.push({ tx: bx + hx * 2.8, ty: by - 75 - hh * 2.8, dl: Math.random() * .6, ph: Math.random() * 6, r: 5 + Math.random() * 5 }); }
+      smoke = { t: performance.now(), ps, bx, by };
+      const draw = () => {
+        if (!alive || !smoke) return; c.clearRect(0, 0, W, H); const t = (performance.now() - smoke.t) / 1000;
+        for (const p of smoke.ps) { const k = Math.min(Math.max((t - p.dl) / 1.6, 0), 1), e = 1 - Math.pow(1 - k, 3); if (k <= 0) continue;
+          const x = smoke.bx + (p.tx - smoke.bx) * e + Math.sin(t * 3 + p.ph) * 8 * (1 - e), y = smoke.by + (p.ty - smoke.by) * e - (t > 3 ? (t - 3) * 12 : 0);
+          const g = c.createRadialGradient(x, y, 0, x, y, p.r); g.addColorStop(0, `rgba(255,240,230,${.32 * Math.min(1, k * 3) * (t > 3 ? Math.max(0, 1 - (t - 3) / 1.5) : 1)})`); g.addColorStop(1, "rgba(255,240,230,0)");
+          c.fillStyle = g; c.beginPath(); c.arc(x, y, p.r, 0, 6.283); c.fill(); }
+        if (t < 4.6) requestAnimationFrame(draw);
+      };
+      requestAnimationFrame(draw);
+      setTimeout(() => alive && done(), 3200);
+    };
+    return () => { alive = false; };
+  };
 
   EXP.claw = (stage, d, done) => {
     stage.style.height = "390px"; stage.classList.add("claw-stage");
